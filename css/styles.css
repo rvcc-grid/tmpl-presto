@@ -1,0 +1,104 @@
+/* Presto — two-mode theme: dull "filing office" by default, alive once served right. */
+
+:root {
+    --ink: hsl(220 15% 20%);
+    --paper: hsl(40 20% 97%);
+    --muted: hsl(220 10% 55%);
+    --line: hsl(220 15% 85%);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+.site-header {
+    border-bottom: 1px solid var(--line);
+}
+
+.site-title {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.tagline {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+}
+
+.card {
+    background: hsl(0 0% 100%);
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.site-footer {
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+/* --- Awesome mode: applied to <body> once the magic activates --- */
+
+body.awesome {
+    background: hsl(160 40% 12%);
+    color: hsl(45 60% 92%);
+}
+
+body.awesome .site-header,
+body.awesome .site-footer {
+    border-color: hsl(160 30% 25%);
+    color: hsl(45 40% 75%);
+}
+
+body.awesome #magic h2 {
+    color: hsl(45 90% 65%);
+}
+
+body.awesome .card {
+    background: hsl(160 35% 16%);
+    border-color: hsl(160 30% 28%);
+}
+
+#magic-content pre {
+    white-space: pre-wrap;
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-size: 0.85rem;
+    overflow-x: auto;
+}
+
+.sparkle {
+    display: inline-block;
+    animation: sparkle-pop 1.2s ease-out forwards;
+}
+
+@keyframes sparkle-pop {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+}

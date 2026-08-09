@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nova Filing Co. - Reliable Paperwork Solutions</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">Nova Filing Co.</h1>
+            <p class="tagline">Reliable paperwork solutions since 1994.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- BORING VIEW: shown until served correctly on port 3000 -->
+        <section id="boring" class="card">
+            <h2>Welcome</h2>
+            <p id="status-message">Loading…</p>
+        </section>
+
+        <!-- MAGIC VIEW: hidden until js/presto.js turns it on -->
+        <section id="magic" class="card" hidden>
+            <h2>Presto! 🎩</h2>
+            <div id="magic-content"><!-- cowsay content injected here --></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; <span id="year"></span> Nova Filing Co.</p>
+        </div>
+    </footer>
+
+    <script src="js/presto.js" defer></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>

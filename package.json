@@ -1,0 +1,22 @@
+{
+  "name": "tmpl-presto",
+  "version": "1.0.0",
+  "description": "A boring filing-office webpage that becomes something else once you serve it correctly. That's the whole project: you'll set up npm, write three chained scripts, and watch a page transform in real time.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "generate": "cowsay 'Presto!' > generated/hello.txt && cowsay -f dragon 'Guarding the archives.' > generated/dragon.txt && cowsay -f tux 'Served correctly, finally.' > generated/tux.txt && node scripts/build-content.js",
+    "serve": "http-server -p 3000 -o",
+    "dev": "npm run generate && npm run serve"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "cowsay": "1.6.0",
+    "http-server": "14.1.1"
+  }
+}
