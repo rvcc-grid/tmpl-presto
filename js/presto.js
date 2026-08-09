@@ -33,10 +33,10 @@ function checkEnvironment() {
 
 async function loadMagic() {
   try {
-    const response = await fetch("/generated/cowsay-content.html");
+    const response = await fetch("/generated/cowsay-content.json");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const html = await response.text();
-    activate(html);
+    const sections = await response.json();
+    activate(sections);
   } catch (err) {
     console.log("The server is running, but there's no generated content to load yet.");
     console.log("Try: npm run generate  (or npm run dev to do both steps at once)");
@@ -45,9 +45,26 @@ async function loadMagic() {
   }
 }
 
-function activate(html) {
+function activate(sections) {
+  const target = document.getElementById("magic-content");
+
+  // Each section becomes real elements, and the cowsay text goes in with
+  // textContent rather than innerHTML. Text that arrives from a file is data,
+  // not markup, and textContent is what keeps it that way.
+  sections.forEach(({ title, text }) => {
+    const wrapper = document.createElement("div");
+
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+
+    const art = document.createElement("pre");
+    art.textContent = text;
+
+    wrapper.append(heading, art);
+    target.append(wrapper);
+  });
+
   document.getElementById("boring").hidden = true;
-  document.getElementById("magic-content").innerHTML = html;
   document.getElementById("magic").hidden = false;
   document.body.classList.add("awesome");
   document.title = "Presto! 🎩";

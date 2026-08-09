@@ -8,7 +8,7 @@ you're done. This is a self-check. You don't submit it separately.
 - [ ] **package.json** has a `"scripts"` block with `generate`, `serve`, and
       `dev` in it, matching Part 3 of the instructions.
 - [ ] `npm run generate` runs with no errors and creates **hello.txt**,
-      **dragon.txt**, **tux.txt**, and **cowsay-content.html** inside
+      **dragon.txt**, **tux.txt**, and **cowsay-content.json** inside
       **generated/**.
 - [ ] `npm run dev` opens `http://localhost:3000` and the page visibly
       transforms: different content, different colors, a sparkle.

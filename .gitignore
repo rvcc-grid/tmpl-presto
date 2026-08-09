@@ -1,3 +1,7 @@
 node_modules/
+
+# Everything "npm run generate" produces. You rebuild these any time with
+# "npm run generate", so they don't belong in git.
 generated/*.txt
+generated/*.json
 generated/*.html

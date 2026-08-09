@@ -64,10 +64,10 @@ Open **package.json**, find the `"scripts"` block, and replace it with this:
 Read that `generate` line slowly before you run it. It's four commands chained
 together with `&&`, which means "run the next one only if this one succeeded."
 The three `cowsay` calls each write one file into **generated/**, and then
-`node scripts/build-content.js` reads all three of those files and combines them
-into a single piece of HTML. Turning a multi-step job into one command is the
-real skill in this project, and it's the same thing you'll be doing later on
-much bigger projects.
+`node scripts/build-content.js` reads all three of those files and collects them
+into a single JSON file that the page loads. Turning a multi-step job into one
+command is the real skill in this project, and it's the same thing you'll be
+doing later on much bigger projects.
 
 **⚠️ IMPORTANT NOTE:** the quotes and the `>` characters matter. If you retype
 this instead of copying it, check it character by character.
