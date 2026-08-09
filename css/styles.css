@@ -1,4 +1,5 @@
-/* Presto — two-mode theme: dull "filing office" by default, alive once served right. */
+/* Presto has two looks. The dull "filing office" one is the default, and the
+   livelier one switches on once the page is served correctly. */
 
 :root {
     --ink: hsl(220 15% 20%);

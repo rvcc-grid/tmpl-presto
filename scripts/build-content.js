@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// build-content.js — combines the three cowsay text files into one HTML
-// snippet that presto.js fetches. This is what "npm run generate" runs.
+// build-content.js takes the three cowsay text files and combines them into a
+// single HTML snippet, which presto.js then fetches and puts on the page. This
+// is the last step in the chain that "npm run generate" runs.
 
 const fs = require("fs");
 const path = require("path");
@@ -29,7 +30,7 @@ const sections = files.map(({ file, title }) => {
   const content = readEscaped(path.join(generatedDir, file));
   return content
     ? `<div><h3>${title}</h3><pre>${content}</pre></div>`
-    : `<p>Missing ${file} — did "npm run generate" run cowsay first?</p>`;
+    : `<p>Couldn't find ${file}. Did "npm run generate" get as far as running cowsay?</p>`;
 });
 
 const html = `<div class="cowsay-content">${sections.join("\n")}</div>`;

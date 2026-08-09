@@ -1,8 +1,10 @@
-// presto.js — the whole point of this project.
+// presto.js is where this project earns its name.
 //
-// This page looks different depending on HOW you view it. That is not a bug:
-// it is the fastest way to feel why a development server exists. Read the
-// console (F12 / Cmd+Opt+J) while you try each scenario in docs/INSTRUCTIONS.md.
+// The page behaves differently depending on how you open it, and that's
+// deliberate. Seeing the difference yourself is much faster than reading an
+// explanation of why a development server exists. Keep the console open
+// (F12, or Cmd+Opt+J on Mac) while you work through Part 5 of
+// docs/INSTRUCTIONS.md, and read what it says at each step.
 
 function checkEnvironment() {
   const { protocol, port } = window.location;
@@ -11,21 +13,21 @@ function checkEnvironment() {
   console.log(`Protocol: ${protocol} | Port: ${port || "(none)"}`);
 
   if (protocol === "file:") {
-    console.log("You opened this file directly (file://) — no server involved.");
+    console.log("You opened this file directly, over file://, so no server is involved.");
     console.log("Try: npm run serve");
     statusEl.textContent =
-      'This page needs a real dev server to show what it can do. Run "npm run serve".';
+      'This page needs a development server before it can show you what it does. Run "npm run serve" in the terminal.';
     return;
   }
 
   if (port !== "3000") {
     console.log(`A server is running, but on port ${port || "(default)"}, not 3000.`);
-    console.log("This project only reveals itself on port 3000. Try: npm run serve");
-    statusEl.textContent = `Close! You're being served on port ${port || "(default)"}, but the magic is tuned to port 3000. Try "npm run serve".`;
+    console.log("This project only does its thing on port 3000. Try: npm run serve");
+    statusEl.textContent = `Close. You're being served on port ${port || "(default)"}, but this project is looking for port 3000. Try "npm run serve".`;
     return;
   }
 
-  console.log("Correct server, correct port. Loading generated content…");
+  console.log("Right server, right port. Loading the content you generated...");
   loadMagic();
 }
 
@@ -36,10 +38,10 @@ async function loadMagic() {
     const html = await response.text();
     activate(html);
   } catch (err) {
-    console.log("No generated content found yet.");
-    console.log("Try: npm run generate  (or npm run dev to do both steps)");
+    console.log("The server is running, but there's no generated content to load yet.");
+    console.log("Try: npm run generate  (or npm run dev to do both steps at once)");
     document.getElementById("status-message").textContent =
-      'Server is right, but there is nothing to show yet. Run "npm run generate", then refresh.';
+      'The server is right, but there\'s nothing to show yet. Run "npm run generate", then refresh this page.';
   }
 }
 
@@ -50,7 +52,7 @@ function activate(html) {
   document.body.classList.add("awesome");
   document.title = "Presto! 🎩";
 
-  console.log("Presto! npm scripts just generated content and a server just delivered it.");
+  console.log("Presto! Your npm scripts generated that content and your server delivered it.");
   sparkle();
 }
 
