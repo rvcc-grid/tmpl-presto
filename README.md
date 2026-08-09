@@ -9,8 +9,8 @@ scripts, and watch the page change in real time.
 - Starting a project with `npm init`
 - Installing packages as dev dependencies
 - Writing npm scripts, including scripts that run other scripts
-- Why a development server matters, which you'll see for yourself in Part 5
-  rather than just reading about it
+- Why a development server matters, which you work out for yourself in Part 5 by
+  breaking the page three different ways
 
 ## Start here
 
@@ -29,8 +29,9 @@ npm run dev        # does both, in order
 ## What "done" looks like
 
 Running `npm run dev` opens a page in your browser that has visibly changed from
-the one you started with: different content, different colors, a bit of sparkle.
-If you see that, you're done.
+the one you started with. The filing-office text is gone, the colors are dark and
+gold, and cowsay art you generated yourself is on the page. If you see that,
+you're done.
 
 There are no screenshots to take and nothing extra to write up. Your own commits,
 and the fact that the project runs, are the evidence.

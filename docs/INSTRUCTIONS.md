@@ -9,8 +9,8 @@ sure the terminal is sitting in this project's folder.
 ## Part 1: See the boring version (2 minutes)
 
 Open **index.html** directly in your browser. You can double-click the file or
-drag it into a browser tab. You'll see a plain "Nova Filing Co." page with a
-"Loading..." message that never finishes loading.
+drag it into a browser tab. You'll see a plain "Nova Filing Co." page, and a
+"Loading..." message that sits there and never resolves.
 
 Now open your browser's dev console (F12, or Cmd+Option+J on Mac) and read the
 messages there. This project talks to you through the console the whole way
@@ -18,9 +18,10 @@ through, so get in the habit of checking it.
 
 Here's why the page says that. The file **js/presto.js** looks at
 `window.location.protocol`. When you open a file by double-clicking it, that
-protocol is `file:`, which means no server is involved at all. Plenty of things
-the modern web depends on, fetching other files for instance, don't work over
-`file://`. That's the problem you're about to fix.
+protocol is `file:`, which means no server is involved at all. A lot of what the
+modern web does won't work that way. Fetching another file is one example, and
+it's the exact thing this page is trying to do. That's the problem you're about
+to fix.
 
 ## Part 2: Set up npm (10-15 minutes)
 
@@ -70,7 +71,8 @@ command is the real skill in this project, and it's the same thing you'll be
 doing later on much bigger projects.
 
 **⚠️ IMPORTANT NOTE:** the quotes and the `>` characters matter. If you retype
-this instead of copying it, check it character by character.
+this instead of copying it, check it character by character. Be sure to save
+**package.json** before you move on, or the next step runs the old version.
 
 ## Part 4: Run it (5 minutes)
 
@@ -89,7 +91,7 @@ shows up. If you see that, it worked.
 
 ## Part 5: Break it on purpose (5-10 minutes)
 
-This part is what actually teaches you what a development server is for. Try
+This is the part that shows you what a development server is actually for. Try
 each of these and read what the console and the page tell you each time.
 
 1. Stop the server with `Ctrl+C` in the terminal, then open **index.html**
@@ -102,9 +104,9 @@ each of these and read what the console and the page tell you each time.
 3. Run `npm run serve` again and go back to `http://localhost:3000`. You should
    be back to the full transformation.
 
-The same files gave you a different result at each of those three addresses. How
-a page gets delivered changes what that page is able to do, and a development
-server running on the right port is doing real work for you.
+You changed nothing in the files, and got a different result at each address.
+That's the point worth taking away: how a page is delivered changes what the page
+can do, and the port number is part of how it's delivered.
 
 ## You're done
 

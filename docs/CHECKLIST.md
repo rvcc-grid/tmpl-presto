@@ -10,8 +10,8 @@ you're done. This is a self-check. You don't submit it separately.
 - [ ] `npm run generate` runs with no errors and creates **hello.txt**,
       **dragon.txt**, **tux.txt**, and **cowsay-content.json** inside
       **generated/**.
-- [ ] `npm run dev` opens `http://localhost:3000` and the page visibly
-      transforms: different content, different colors, a sparkle.
+- [ ] `npm run dev` opens `http://localhost:3000`, the filing-office text is
+      replaced by your cowsay art, and the page turns dark and gold.
 - [ ] You opened the dev console at least once, and you can say in your own
       words why the page behaves one way on `file://`, another way on port
       3000, and another way on some other port such as Live Server's.
