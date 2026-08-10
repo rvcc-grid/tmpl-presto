@@ -12,6 +12,17 @@ scripts, and watch the page change in real time.
 - Why a development server matters, which you work out for yourself in Part 5 by
   breaking the page three different ways
 
+## The reading behind this
+
+HAP's Learning Lab **How Sites Get Built** covers what Node is, what npm is as a
+separate thing from Node, what `node_modules` holds, and why a page served over
+`http://` can do things the same page opened as a file can't.
+
+https://hap-build.netlify.app/
+
+These instructions assume you've read it. They explain what each command does at
+the moment you run it, but they don't start from the beginning.
+
 ## Start here
 
 Open **docs/INSTRUCTIONS.md** and work through it from the top. Budget about

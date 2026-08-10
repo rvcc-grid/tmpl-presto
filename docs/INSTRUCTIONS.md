@@ -67,7 +67,9 @@ message from Part 1 go away.
 
 Open **package.json** again. You'll now see a `"devDependencies"` block listing
 both packages, and a **node_modules** folder will have appeared next to it. That
-folder is ignored by git and you never commit it.
+folder is ignored by git and you never commit it. The lab page
+[npm is not Node](https://hap-build.netlify.app/npm-is-not-node/) is where that
+folder gets explained properly.
 
 If either of those commands gave you an error instead of finishing, stop here and
 sort it out before you go on. Both `npm: command not found` and `cowsay: command

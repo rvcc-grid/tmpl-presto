@@ -37,6 +37,10 @@ You should see **index.html**, **css**, **js**, and **scripts** listed. If you
 don't, `cd` into the project folder and try again. If you are in the right place,
 run the install command from Part 2 again and watch it finish without errors.
 
+`command not found` has a general form worth knowing, since it comes up with
+tools other than cowsay. The lab's command set page covers it, along with the
+navigation commands above: https://hap-build.netlify.app/reference/commands/
+
 ## `Missing script: "generate"`
 
 Your **package.json** doesn't have the scripts in it. Almost always this means
@@ -68,6 +72,10 @@ terminal tab.
 
 Look through your open terminal tabs for one that says it's serving on port 3000,
 click into it, and press `Ctrl+C`. Then run `npm run dev` again.
+
+If you want the longer version of what a port is and why only one program gets
+one, the lab's command set page lists this error alongside the others worth
+recognising: https://hap-build.netlify.app/reference/commands/
 
 ## The page says it needs a development server, but you started one
 
