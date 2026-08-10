@@ -4,13 +4,32 @@ Work through this in order, in VS Code, with the integrated terminal open
 (`` Ctrl+` `` on Windows and Linux, `` Cmd+` `` on Mac). Before you start, make
 sure the terminal is sitting in this project's folder.
 
+**⚠️ IMPORTANT NOTE:** on Windows, use **Git Bash** as your terminal, not
+PowerShell and not Command Prompt. In the terminal panel, click the dropdown
+arrow next to the **+**, choose **Select Default Profile**, pick **Git Bash**,
+then close the terminal and open a new one.
+
+Here's why it matters. The commands you write in Part 3 wrap words in quote
+marks, and Command Prompt treats those quote marks differently than Git Bash
+does. If you use the wrong terminal, everything looks like it worked, and your
+cow ends up saying something a little bit wrong. That's a hard thing to notice
+and an annoying thing to chase down later.
+
+If you're on a Mac or Linux, your terminal already does the right thing. Skip
+ahead.
+
 **Estimated time: 30-40 minutes.**
 
 ## Part 1: See the boring version (2 minutes)
 
 Open **index.html** directly in your browser. You can double-click the file or
-drag it into a browser tab. You'll see a plain "Nova Filing Co." page, and a
-"Loading..." message that sits there and never resolves.
+drag it into a browser tab. You'll see a plain "Nova Filing Co." page, and it
+will tell you that it needs a development server before it can show you what it
+does.
+
+That message is the page telling you what's wrong, and it's right. You haven't
+broken anything. There's a more interesting version of this page, and you can't
+get to it yet.
 
 Now open your browser's dev console (F12, or Cmd+Option+J on Mac) and read the
 messages there. This project talks to you through the console the whole way
@@ -50,6 +69,10 @@ Open **package.json** again. You'll now see a `"devDependencies"` block listing
 both packages, and a **node_modules** folder will have appeared next to it. That
 folder is ignored by git and you never commit it.
 
+If either of those commands gave you an error instead of finishing, stop here and
+sort it out before you go on. Both `npm: command not found` and `cowsay: command
+not found` have their own entries in **docs/TROUBLESHOOTING.md**.
+
 ## Part 3: Write the npm scripts (5-10 minutes)
 
 Open **package.json**, find the `"scripts"` block, and replace it with this:
@@ -74,6 +97,10 @@ doing later on much bigger projects.
 this instead of copying it, check it character by character. Be sure to save
 **package.json** before you move on, or the next step runs the old version.
 
+If you forget to save, the next command you run will tell you
+`Missing script: "generate"`. That's the most common thing to go wrong in this
+whole project, and there's an entry for it in **docs/TROUBLESHOOTING.md**.
+
 ## Part 4: Run it (5 minutes)
 
 ```
@@ -85,9 +112,21 @@ ASCII art should scroll past, and then http-server should report that it's
 listening on port 3000. Your browser should open by itself at
 `http://localhost:3000`. If it doesn't, type that address in yourself.
 
+If you get a wall of red text instead, read the last few lines of it. If you see
+`EADDRINUSE` in there, it means you already have a server running on port 3000,
+usually left over in another terminal tab from an earlier try. Only one program
+can use a port at a time. Find that tab, press `Ctrl+C` to stop the old server,
+and run `npm run dev` again.
+
+Watch the terminal for any line that starts with `Warning:`. The build script
+looks over the files it just made and tells you when one came out empty, or when
+the text inside it looks off. Those are worth stopping for. Unlike a real error,
+they let everything keep running, so nothing else is going to point them out to
+you.
+
 This is the moment the page should visibly change. The filing-office content
-disappears, the page goes dark and gold, and the cowsay art you just generated
-shows up. If you see that, it worked.
+disappears, the page fills with color and oversized type, and the cowsay art you
+just generated shows up. If you see that, it worked.
 
 ## Part 5: Break it on purpose (5-10 minutes)
 
@@ -108,9 +147,43 @@ You changed nothing in the files, and got a different result at each address.
 That's the point worth taking away: how a page is delivered changes what the page
 can do, and the port number is part of how it's delivered.
 
+## Part 6: Commit and push (5 minutes)
+
+Your commits are what you turn in for this project, so don't stop at getting the
+page to work.
+
+```
+git add package.json package-lock.json
+git commit -m "Set up npm and add the project scripts"
+git push
+```
+
+Notice that you're adding two files by name, rather than adding everything at
+once. **package.json** is the file you wrote. **package-lock.json** is the one
+npm wrote for you, and it records the exact version of every package that got
+installed. That's what lets someone else end up with the same setup you have.
+
+Now run:
+
+```
+git status
+```
+
+You should not see **node_modules** listed, and you should not see anything from
+**generated/** either. The **.gitignore** file that came with this project
+already keeps them out of your commits, so you don't have to do anything about
+them. That's on purpose. **node_modules** is thousands of files you didn't write,
+and anyone who needs them can get them back by running `npm install`.
+
 ## You're done
 
-If `npm run dev` opens the transformed page in your browser, you're finished.
-Go through **docs/CHECKLIST.md** to be sure you didn't skip anything.
+If `npm run dev` opens the transformed page in your browser and your work is
+pushed, you're finished. Go through **docs/CHECKLIST.md** to be sure you didn't
+skip anything.
 
-If you're still stuck after working through Part 5, contact your Instructor!
+If something didn't behave the way this page said it would, look in
+**docs/TROUBLESHOOTING.md** before you do anything else. It's organized by the
+message you're looking at, so you can search it for whatever the terminal or the
+browser just told you.
+
+If you're still stuck after that, contact your Instructor!

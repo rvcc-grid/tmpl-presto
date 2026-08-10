@@ -1,23 +1,50 @@
-/* Presto has two looks. The dull "filing office" one is the default, and the
-   livelier one switches on once the page is served correctly. */
+/* Presto has two looks.
+   The dull "filing office" one is the default. The livelier one switches on
+   once js/presto.js adds the "awesome" class to <body>, and almost everything
+   below is driven by the custom properties in that one block, so the whole
+   page changes character from a dozen lines of CSS. */
 
 :root {
+    /* Color */
     --ink: hsl(220 15% 20%);
     --paper: hsl(40 20% 97%);
     --muted: hsl(220 10% 55%);
     --line: hsl(220 15% 85%);
+    --surface: hsl(0 0% 100%);
+    --accent: hsl(220 15% 35%);
+    --accent-soft: hsl(220 15% 92%);
+
+    /* Type */
+    --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-display: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    --title-size: clamp(1.6rem, 1.2rem + 2vw, 2.2rem);
+    --title-spacing: -0.01em;
+    --title-weight: 700;
+
+    /* Shape and depth */
+    --radius: 0.5rem;
+    --card-shadow: 0 1px 2px hsl(220 15% 20% / 0.06);
+    --card-glow: none;
+
+    /* Motion */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    font-family: system-ui, sans-serif;
+    min-height: 100vh;
+    font-family: var(--font-body);
     color: var(--ink);
     background: var(--paper);
-    line-height: 1.5;
+    line-height: 1.6;
+    transition: background-color 0.8s var(--ease-out), color 0.8s var(--ease-out);
 }
 
 .container {
@@ -26,80 +53,432 @@ body {
     padding: 1.5rem;
 }
 
+/* --- Backdrop -----------------------------------------------------------
+   Four decorative layers that sit behind everything. They have no color at
+   all in the filing-office look, so the page reads as flat white paper. */
+
+.backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.glow,
+.grid-lines {
+    position: absolute;
+    opacity: 0;
+    transition: opacity 1.2s var(--ease-out);
+}
+
+.glow {
+    border-radius: 50%;
+    filter: blur(70px);
+}
+
+.glow-1 {
+    width: 34rem;
+    height: 34rem;
+    top: -12rem;
+    left: -10rem;
+    background: hsl(28 95% 62%);
+}
+
+.glow-2 {
+    width: 28rem;
+    height: 28rem;
+    top: 25%;
+    right: -12rem;
+    background: hsl(325 90% 66%);
+}
+
+.glow-3 {
+    width: 30rem;
+    height: 30rem;
+    bottom: -14rem;
+    left: 30%;
+    background: hsl(195 90% 58%);
+}
+
+.grid-lines {
+    inset: 0;
+    background-image:
+        linear-gradient(hsl(265 45% 40% / 0.13) 1px, transparent 1px),
+        linear-gradient(90deg, hsl(265 45% 40% / 0.13) 1px, transparent 1px);
+    background-size: 3rem 3rem;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, hsl(0 0% 0%), transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, hsl(0 0% 0%), transparent 75%);
+}
+
+/* --- Header -------------------------------------------------------------- */
+
 .site-header {
     border-bottom: 1px solid var(--line);
+    transition: border-color 0.8s var(--ease-out);
+}
+
+.header-inner {
+    padding-block: 2rem;
+}
+
+.eyebrow {
+    margin: 0 0 0.4rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
 }
 
 .site-title {
     margin: 0;
-    font-size: 1.5rem;
+    font-family: var(--font-display);
+    font-size: var(--title-size);
+    font-weight: var(--title-weight);
+    letter-spacing: var(--title-spacing);
+    line-height: 1.1;
 }
 
 .tagline {
-    margin: 0.25rem 0 0;
+    margin: 0.35rem 0 0;
     color: var(--muted);
 }
 
+/* --- Cards --------------------------------------------------------------- */
+
 .card {
-    background: hsl(0 0% 100%);
+    position: relative;
+    background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
     padding: 1.5rem;
     margin: 1.5rem 0;
+    box-shadow: var(--card-shadow), var(--card-glow);
+    transition: background-color 0.8s var(--ease-out), border-color 0.8s var(--ease-out),
+        box-shadow 0.8s var(--ease-out);
 }
+
+.card h2 {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 1.1rem + 1vw, 1.75rem);
+    letter-spacing: var(--title-spacing);
+    line-height: 1.15;
+}
+
+.card-kicker {
+    margin: 0 0 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.card p:last-child {
+    margin-bottom: 0;
+}
+
+.card-hint {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--line);
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.magic-lede {
+    margin: 0 0 1.5rem;
+    font-size: 1.05rem;
+    color: var(--muted);
+}
+
+/* --- Footer -------------------------------------------------------------- */
 
 .site-footer {
     color: var(--muted);
     font-size: 0.875rem;
 }
 
-/* --- Awesome mode: applied to <body> once the magic activates --- */
+/* --- Cowsay art ---------------------------------------------------------- */
 
-body.awesome {
-    background: hsl(160 40% 12%);
-    color: hsl(45 60% 92%);
+.art-grid {
+    display: grid;
+    gap: 1rem;
 }
 
-body.awesome .site-header,
-body.awesome .site-footer {
-    border-color: hsl(160 30% 25%);
-    color: hsl(45 40% 75%);
+.art-card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--accent-soft);
+    overflow: hidden;
+    transition: background-color 0.8s var(--ease-out), border-color 0.8s var(--ease-out);
 }
 
-body.awesome #magic h2 {
-    color: hsl(45 90% 65%);
+.art-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0.6rem 0.9rem;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
 }
 
-body.awesome .card {
-    background: hsl(160 35% 16%);
-    border-color: hsl(160 30% 28%);
+/* The three dots that make each panel read as a little terminal window. */
+.art-title::before {
+    content: "";
+    flex: none;
+    width: 2.4rem;
+    height: 0.55rem;
+    border-radius: 1rem;
+    background:
+        radial-gradient(circle at 0.275rem 50%, hsl(0 65% 62%) 0.25rem, transparent 0.26rem),
+        radial-gradient(circle at 1.2rem 50%, hsl(45 80% 58%) 0.25rem, transparent 0.26rem),
+        radial-gradient(circle at 2.125rem 50%, hsl(140 45% 52%) 0.25rem, transparent 0.26rem);
 }
 
 #magic-content pre {
-    white-space: pre-wrap;
-    font-family: ui-monospace, SFMono-Regular, monospace;
-    font-size: 0.85rem;
+    margin: 0;
+    padding: 1rem 0.9rem;
+    white-space: pre;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.35;
     overflow-x: auto;
 }
+
+/* --- Awesome mode -------------------------------------------------------
+   Everything above reads from the custom properties, so this block does most
+   of the work by reassigning them. The rules after it are the extras that
+   have no counterpart in the plain look. */
+
+body.awesome {
+    --ink: hsl(265 45% 16%);
+    --paper: hsl(42 60% 96%);
+    --muted: hsl(265 20% 45%);
+    --line: hsl(265 35% 55% / 0.28);
+    --surface: hsl(0 0% 100% / 0.72);
+    --accent: hsl(28 90% 48%);
+    --accent-soft: hsl(45 70% 97% / 0.75);
+
+    --title-size: clamp(2.4rem, 1.4rem + 5vw, 4.5rem);
+    --title-spacing: -0.03em;
+    --title-weight: 800;
+
+    --radius: 1rem;
+    --card-shadow: 0 1.5rem 3rem hsl(265 45% 35% / 0.16);
+    --card-glow: 0 0 0 1px hsl(0 0% 100% / 0.75), 0 0 4rem hsl(28 90% 60% / 0.12);
+}
+
+body.awesome .glow {
+    opacity: 0.5;
+    animation: drift 18s ease-in-out infinite alternate;
+}
+
+body.awesome .glow-2 {
+    animation-duration: 24s;
+    animation-delay: -6s;
+}
+
+body.awesome .glow-3 {
+    animation-duration: 30s;
+    animation-delay: -12s;
+}
+
+body.awesome .grid-lines {
+    opacity: 1;
+}
+
+body.awesome .card {
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+
+/* Sunset gradient on the two big headings. */
+body.awesome .site-title,
+body.awesome .magic-heading-text {
+    background-image: linear-gradient(100deg,
+            hsl(28 92% 48%) 0%,
+            hsl(340 85% 52%) 35%,
+            hsl(268 75% 52%) 70%,
+            hsl(28 92% 48%) 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 6s linear infinite;
+}
+
+body.awesome .eyebrow,
+body.awesome .card-kicker {
+    color: hsl(340 75% 42%);
+}
+
+body.awesome .card-kicker {
+    display: inline-block;
+    padding: 0.25rem 0.7rem;
+    border: 1px solid hsl(340 75% 50% / 0.3);
+    border-radius: 2rem;
+    background: hsl(340 85% 60% / 0.12);
+}
+
+body.awesome .hat {
+    display: inline-block;
+    margin-left: 0.15em;
+    animation: hat-tip 3.5s var(--ease-out) infinite;
+    transform-origin: 60% 90%;
+}
+
+/* Each card and each piece of art rises into place. The delays are set from
+   presto.js so the panels arrive one after another rather than all at once. */
+body.awesome #magic {
+    animation: rise 0.7s var(--ease-out) both;
+}
+
+body.awesome .art-card {
+    animation: rise 0.6s var(--ease-out) both;
+    animation-delay: calc(0.25s + var(--stagger, 0) * 0.12s);
+}
+
+body.awesome .art-card:hover {
+    border-color: hsl(340 75% 55% / 0.5);
+}
+
+body.awesome #magic-content pre {
+    color: hsl(268 55% 30%);
+}
+
+body.awesome .art-title {
+    color: hsl(268 40% 40%);
+    background: hsl(0 0% 100% / 0.65);
+}
+
+/* --- Sparkles ------------------------------------------------------------ */
 
 .sparkle {
     display: inline-block;
     animation: sparkle-pop 1.2s ease-out forwards;
 }
 
+.confetti {
+    position: fixed;
+    top: 45%;
+    left: 50%;
+    z-index: 10;
+    font-size: 1.4rem;
+    pointer-events: none;
+    animation: confetti-fly 1.6s var(--ease-out) forwards;
+}
+
 @keyframes sparkle-pop {
     0% {
         opacity: 0;
-        transform: scale(0.3);
+        transform: scale(0.3) rotate(-25deg);
     }
 
     50% {
         opacity: 1;
-        transform: scale(1.2);
+        transform: scale(1.35) rotate(10deg);
     }
 
     100% {
         opacity: 0;
-        transform: scale(0.6);
+        transform: scale(0.6) rotate(0deg);
+    }
+}
+
+@keyframes confetti-fly {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.2);
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(calc(-50% + var(--dx, 0) * 1px), calc(-50% + var(--dy, 0) * 1px)) scale(1.1) rotate(var(--spin, 180deg));
+    }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(1.5rem) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes shimmer {
+    to {
+        background-position: 220% 0;
+    }
+}
+
+@keyframes drift {
+    to {
+        transform: translate3d(4rem, -3rem, 0) scale(1.15);
+    }
+}
+
+@keyframes hat-tip {
+
+    0%,
+    70%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    80% {
+        transform: rotate(-18deg) translateY(-0.2rem);
+    }
+
+    90% {
+        transform: rotate(8deg);
+    }
+}
+
+/* --- Wider screens ------------------------------------------------------- */
+
+@media (min-width: 48rem) {
+    body.awesome .container {
+        max-width: 62rem;
+    }
+
+    body.awesome .art-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* presto.js measures each piece of art and adds this class to the wide
+       ones, so they get the full width instead of scrolling sideways. */
+    body.awesome .art-card-wide {
+        grid-column: 1 / -1;
+    }
+}
+
+/* --- Motion preferences -------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }

@@ -29,11 +29,12 @@ npm run dev        # does both, in order
 ## What "done" looks like
 
 Running `npm run dev` opens a page in your browser that has visibly changed from
-the one you started with. The filing-office text is gone, the colors are dark and
-gold, and cowsay art you generated yourself is on the page. If you see that,
-you're done.
+the one you started with. The filing-office text is gone, the page fills with
+color and oversized type, and cowsay art you generated yourself is on it. If you
+see that, you're done.
 
 There are no screenshots to take and nothing extra to write up. Your own commits,
 and the fact that the project runs, are the evidence.
 
-Stuck on any of it? Contact your Instructor!
+Stuck on any of it? **docs/TROUBLESHOOTING.md** is organized by the exact error
+message you're looking at. After that, contact your Instructor!

@@ -26,11 +26,45 @@ function read(filePath) {
   }
 }
 
+// Some ways this goes wrong don't look like failures. The page still builds and
+// the art still appears, so nothing tells you to go looking. These two checks
+// say it out loud instead.
+function warnAboutContent(file, text) {
+  if (text.trim() === "") {
+    console.log(`Warning: ${file} came out empty. See docs/TROUBLESHOOTING.md.`);
+    return;
+  }
+
+  // Only the speech bubble is worth checking. The animals themselves are drawn
+  // with apostrophes and slashes, so searching the whole file finds quote marks
+  // that are supposed to be there. The bubble is everything above the row of
+  // dashes that closes it.
+  const lines = text.split("\n");
+  const bubbleEnd = lines.findIndex((line, i) => i > 0 && /^\s*-+\s*$/.test(line));
+  const bubble = lines.slice(0, bubbleEnd === -1 ? lines.length : bubbleEnd).join("\n");
+
+  // None of the three messages contain a quote mark. If one shows up anyway,
+  // the terminal passed the quotes through as part of the text instead of
+  // using them to mark where the text starts and stops.
+  if (bubble.includes("'") || bubble.includes('"')) {
+    console.log(`Warning: the text in ${file} has stray quote marks in it.`);
+    console.log("On Windows this means you're not using Git Bash. See docs/TROUBLESHOOTING.md.");
+  }
+}
+
 const sections = files.map(({ file, title }) => {
   const text = read(path.join(generatedDir, file));
-  return text === null
-    ? { title, text: `Couldn't find ${file}. Did "npm run generate" get as far as running cowsay?` }
-    : { title, text };
+
+  if (text === null) {
+    console.log(`Warning: couldn't find ${file}. See docs/TROUBLESHOOTING.md.`);
+    return {
+      title,
+      text: `Couldn't find ${file}. Did "npm run generate" get as far as running cowsay?`,
+    };
+  }
+
+  warnAboutContent(file, text);
+  return { title, text };
 });
 
 fs.writeFileSync(path.join(generatedDir, "cowsay-content.json"), JSON.stringify(sections, null, 2));
